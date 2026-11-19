@@ -1,0 +1,396 @@
+fileFormatVersion: 2
+guid: 3405bc6076037bb40be7d613ce8aa472
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 15 - Default
+    second: {fileID: 2100000, guid: f5fb1d0e5e1d0264b9910ab2baa39034, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 15 - Default2
+    second: {fileID: 2100000, guid: 0d8cc2d5297614e448692f063a435ce6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 36ef59a8-cf96-4b2f-a7da-95ea43958683
+    second: {fileID: 2100000, guid: 20e197d1647dbc44fa3bb5e641f0960c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Apple_Watch_Series_7_white_and_black_Apple_Watch_Series_7_iPhone_12_mini_black_iPhone_11_all_colors_ Aluminium Matte black
+    second: {fileID: 2100000, guid: f94a500bd2309e540857143a91082120, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Botticino
+    second: {fileID: 2100000, guid: 71447ab5ddabc2149994e93b9f495491, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Chrome Polished3
+    second: {fileID: 2100000, guid: cc98544105df4084fb46eedb01b71ffc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Clean Chrome Polished22
+    second: {fileID: 2100000, guid: edb2d3c331152e54f83181019ad615cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workplace_MacBook_2_Workplace_MacBook_1_Table_lamp_Arte_Lamp_Luxo_Cabin_showers_Radaway_Essenza_black_Cabin_showers_Radaway_Nes_2_Cabin_showers_Radaway_Nes_1_Clean Chrome Polished2
+    second: {fileID: 2100000, guid: bee0d5e0d1e76e14cb2e12c0a362445b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workplace_iMac_Yellow_iMac_24_all_colors_ Blue Metallic 603yellow
+    second: {fileID: 2100000, guid: b3d81e5fcf9331d408bf023a446387a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Apple_Watch_Series_7_Material #218
+    second: {fileID: 2100000, guid: 4e5ed6a6e8571904aaeddc78ee33154e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Apple_Watch_Series_7_Material #219
+    second: {fileID: 2100000, guid: b3c2b78b59525d94b98d6610ea78c828, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Apple_Watch_Series_7_Material #223
+    second: {fileID: 2100000, guid: 8c34fa45172e059468bfad20021f01d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Apple_Watch_Series_7_Material #228
+    second: {fileID: 2100000, guid: 2f8a4aeb65551da4693564e2f32ff790, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Apple_Watch_Series_7_Material #229
+    second: {fileID: 2100000, guid: 7c5a51f97e54bdf44967860712ad40a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Apple_Watch_Series_7_Material #230
+    second: {fileID: 2100000, guid: a3361536634a78045ae235ae7b8777b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_Apple_Mice_&_Keyboards_16 - Default
+    second: {fileID: 2100000, guid: 1228a6ed028886641b9d9c2d426eea7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_Apple_Mice_&_Keyboards_Material #79
+    second: {fileID: 2100000, guid: 0c2a45b58038d98409a28156da5fad15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_Clean Chrome Matte
+    second: {fileID: 2100000, guid: ce6d06bca0a4c344398a09aac48d5b68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_Clean Iron
+    second: {fileID: 2100000, guid: 7ce2372238317cd4183f7d55ae9f1702, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_MacBook_Pro_16_PMMA Opaque Carbon
+    second: {fileID: 2100000, guid: 51c2854a458b50541a5ec6b357baa8ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_MacBook_Pro_16_PVC Fb Dark Gray
+    second: {fileID: 2100000, guid: 6eee1e18c1396d44e807e9a3f70352f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_MacBook_Pro_16_iPad_Pro_2019_iPad_Pro_12_2018_wifi_cellular_Material #37
+    second: {fileID: 2100000, guid: 5285dfd63b25d4c4e9f4c4ee200bde81, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_PVC Fb Black
+    second: {fileID: 2100000, guid: 9ae2deb9e56067b4ca97bd4e692a60c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_PVC Fb Dark Gray2
+    second: {fileID: 2100000, guid: 43e495f8b832f2c4887dbbc356ad180e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_screen
+    second: {fileID: 2100000, guid: 243fba11b705e7641897570a87f9500c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_MacBook_Pro_16_2021_silver
+    second: {fileID: 2100000, guid: 1f5746312e7a6c24389da2514015bd5f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_17 - Default
+    second: {fileID: 2100000, guid: f3bad1fd4336a7d4aa603a0654938010, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_22 - Default
+    second: {fileID: 2100000, guid: 9fa41471133aeb84498c8088850ae41d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Clean Aluminium Polished2
+    second: {fileID: 2100000, guid: ddfc0f24af0e5bf45a3ea10026d0687d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Leather Uph_1 Black
+    second: {fileID: 2100000, guid: 31152dd87e0e81e4faa0c66ab3190655, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PMMA Opaque Blue Atoll
+    second: {fileID: 2100000, guid: 02a91d72746a9404daf71064e3eed0bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PMMA Opaque Carbon
+    second: {fileID: 2100000, guid: b0a31e224f396e345bda8407e26b78e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PMMA Opaque Olive
+    second: {fileID: 2100000, guid: db7602ea2f60be043812795f6ca50a98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PMMA Opaque Rouge
+    second: {fileID: 2100000, guid: 31e3b91e78572c44aadcbf928762a9cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PVC Fb Black3
+    second: {fileID: 2100000, guid: f09920ee795299a418490ff00a5e0c17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PVC Fb Dark Gray
+    second: {fileID: 2100000, guid: d884121f5e55f664f9b0f27d3432aac7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PVC Fb Light Gray
+    second: {fileID: 2100000, guid: 5787c3994a723c947ab5a57c5ff0192e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_PVC Fb Red
+    second: {fileID: 2100000, guid: ce48c0897873fe04cbd10ca79e493517, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Sheets
+    second: {fileID: 2100000, guid: aa98f9c2c9ecb60468d76e57c4eb68b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Table_lamp_Arte_Lamp_Luxo_13 - Default
+    second: {fileID: 2100000, guid: b10247c1ba9c04549b522151fc242de6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Table_lamp_Arte_Lamp_Luxo_Clean Copper Polished
+    second: {fileID: 2100000, guid: 1ee58c17927fba34db2e9c2cde7283cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Table_lamp_Arte_Lamp_Luxo_PVC Fb White
+    second: {fileID: 2100000, guid: 182cb456ffa2a0d40923f7e2834c5883, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_MacBook_1_Wood SGloss Maple
+    second: {fileID: 2100000, guid: 34e63e2c4eaaf8344aeed4dc12ede605, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_11 - Default-3
+    second: {fileID: 2100000, guid: bb03cfde1588d5a479c225c2f0009e2b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_07 - Default-2 black
+    second: {fileID: 2100000, guid: 974d2b5150352e243b7f08f26fe71cd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_17 - Default
+    second: {fileID: 2100000, guid: 181fd71e99106d84880fc68842700135, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_Clean Copper Matte black
+    second: {fileID: 2100000, guid: 6429e45155ce0724f8ea5234fe419b12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_PVC Fb Red
+    second: {fileID: 2100000, guid: b3e9ed2541f633849949fe833ac8916e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_PVC Fb Red3
+    second: {fileID: 2100000, guid: 698465cdc4883c846af0efebf550d270, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_PVC Fb black25
+    second: {fileID: 2100000, guid: 33d1f08e9296faf47b6dbead187bdecc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_AirPods_MAX_all_colors_e_Material #9 black
+    second: {fileID: 2100000, guid: 72751c09f4e0f3543bdea1e8dbe999e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_Workplace_MacBook_4_Workplace_MacBook_1_16 - Default
+    second: {fileID: 2100000, guid: 0e3e849e27d6ace408d8607abbabe5ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Workspace_MacBook_6_Workplace_iMac_Yellow_Workplace_MacBook_4_Workplace_MacBook_1_Glaze Gloss White
+    second: {fileID: 2100000, guid: 42001674a00a6fc4c91fc7d152752871, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iMac_24_all_colors_Clean Chrome Polished
+    second: {fileID: 2100000, guid: c0837a01ab48a8f46a1249927307af5e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iPhone_12_pro_MAX_Pacific_Blue_Material #18
+    second: {fileID: 2100000, guid: 8cedad8cb0593be4aa222f88635256fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iPhone_Xl_Max_white_PVC Fb Dark Gray
+    second: {fileID: 2100000, guid: a800f5fde40311541b123701ddcb7498, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
