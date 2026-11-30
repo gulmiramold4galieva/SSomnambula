@@ -4,6 +4,7 @@ using UnityEngine;
 public class MarkMovement : MonoBehaviour
 {
 [SerializeField] private float moveSpeed = 2f;
+[SerializeField] private float runSpeed = 5f;
 
 private CharacterController controller;
 private Animator animator;
@@ -21,10 +22,12 @@ private void Update()
     float depth = Input.GetAxisRaw("Vertical");
 
     Vector3 direction = new Vector3(horizontal, 0f, depth).normalized;
+    bool isRunning = Input.GetKey(KeyCode.LeftShift) && direction.sqrMagnitude > 0.01f;
 
     if (animator != null)
     {
         animator.SetFloat("Speed", direction.magnitude);
+        animator.SetBool("IsRunning", isRunning);
     }
 
     if (direction.sqrMagnitude > 0.01f)
@@ -44,7 +47,8 @@ private void Update()
 
     verticalVelocity += -9.81f * Time.deltaTime;
 
-    Vector3 movement = direction * moveSpeed;
+    float currentSpeed = isRunning ? runSpeed : moveSpeed;
+    Vector3 movement = direction * currentSpeed;
     movement.y = verticalVelocity;
 
     controller.Move(movement * Time.deltaTime);
