@@ -7979,7 +7979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MarkMovement
   moveSpeed: 5
-  runSpeed: 10
+  runSpeed: 7
 --- !u!1 &1170532105
 GameObject:
   m_ObjectHideFlags: 0
