@@ -7,6 +7,7 @@ public class MarkMovement : MonoBehaviour
     [SerializeField] private float runSpeed = 5f;
     [SerializeField] private float crouchSpeed = 1f;
     [SerializeField] private float crouchHeight = 1f;
+    [SerializeField] private float jumpHeight = 1.2f;
 
     private CharacterController controller;
     private Animator animator;
@@ -46,6 +47,7 @@ public class MarkMovement : MonoBehaviour
             animator.SetFloat("Speed", direction.magnitude);
             animator.SetBool("IsRunning", isRunning);
             animator.SetBool("IsCrouching", isCrouching);
+            animator.SetBool("IsGrounded", controller.isGrounded);
         }
 
         if (isMoving)
@@ -57,6 +59,8 @@ public class MarkMovement : MonoBehaviour
 
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
+        if (controller.isGrounded && Input.GetKeyDown(KeyCode.Space) && !isCrouching)
+            verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * 9.81f);
 
         verticalVelocity += -9.81f * Time.deltaTime;
 

@@ -13144,6 +13144,10 @@ PrefabInstance:
       propertyPath: runSpeed
       value: 15
       objectReference: {fileID: 0}
+    - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: jumpHeight
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 4100072198418967132, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: m_Name
       value: MarkRoot
