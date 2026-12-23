@@ -32,10 +32,12 @@ public class MarkMovement : MonoBehaviour
         Vector3 direction = new Vector3(horizontal, 0f, depth).normalized;
         bool isMoving = direction.sqrMagnitude > 0.01f;
 
-        // Присед: держим Ctrl. Встать можно, только если над головой свободно.
-        if (Input.GetKey(KeyCode.LeftControl))
+        // Присед: держим Ctrl. Присесть можно только на земле,
+        // встать — только если над головой свободно.
+        bool crouchHeld = Input.GetKey(KeyCode.LeftControl);
+        if (crouchHeld && controller.isGrounded)
             isCrouching = true;
-        else if (isCrouching && CanStandUp())
+        else if (!crouchHeld && isCrouching && CanStandUp())
             isCrouching = false;
 
         ApplyControllerHeight();
@@ -82,10 +84,16 @@ public class MarkMovement : MonoBehaviour
             standCenter.z);
     }
 
+    // Проверяем шаром по всей ширине Марка, а не тонким лучом из центра.
+    // Шар стартует внутри капсулы Марка, поэтому его собственный коллайдер не мешает.
     private bool CanStandUp()
     {
-        Vector3 origin = transform.position + Vector3.up * (crouchHeight - 0.1f);
-        float distance = standHeight - crouchHeight + 0.1f;
-        return !Physics.Raycast(origin, Vector3.up, distance, ~0, QueryTriggerInteraction.Ignore);
+        float radius = controller.radius * 0.9f;
+        Vector3 bottom = transform.position + new Vector3(
+            standCenter.x, standCenter.y - standHeight / 2f, standCenter.z);
+        Vector3 origin = bottom + Vector3.up * (crouchHeight - radius);
+        float distance = standHeight - crouchHeight;
+        return !Physics.SphereCast(origin, radius, Vector3.up, out _, distance,
+            ~0, QueryTriggerInteraction.Ignore);
     }
 }
