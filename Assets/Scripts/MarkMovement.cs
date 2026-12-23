@@ -3,54 +3,97 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class MarkMovement : MonoBehaviour
 {
-[SerializeField] private float moveSpeed = 2f;
-[SerializeField] private float runSpeed = 5f;
+    [SerializeField] private float moveSpeed = 2f;
+    [SerializeField] private float runSpeed = 5f;
+    [SerializeField] private float crouchSpeed = 1f;
+    [SerializeField] private float crouchHeight = 1f;
+    [SerializeField] private float jumpHeight = 1.2f;
 
-private CharacterController controller;
-private Animator animator;
-private float verticalVelocity;
+    private CharacterController controller;
+    private Animator animator;
+    private float verticalVelocity;
+    private float standHeight;
+    private Vector3 standCenter;
+    private bool isCrouching;
 
-private void Awake()
-{
-    controller = GetComponent<CharacterController>();
-    animator = GetComponentInChildren<Animator>();
-}
-
-private void Update()
-{
-    float horizontal = Input.GetAxisRaw("Horizontal");
-    float depth = Input.GetAxisRaw("Vertical");
-
-    Vector3 direction = new Vector3(horizontal, 0f, depth).normalized;
-    bool isRunning = Input.GetKey(KeyCode.LeftShift) && direction.sqrMagnitude > 0.01f;
-
-    if (animator != null)
+    private void Awake()
     {
-        animator.SetFloat("Speed", direction.magnitude);
-        animator.SetBool("IsRunning", isRunning);
+        controller = GetComponent<CharacterController>();
+        animator = GetComponentInChildren<Animator>();
+        standHeight = controller.height;
+        standCenter = controller.center;
     }
 
-    if (direction.sqrMagnitude > 0.01f)
+    private void Update()
     {
-        Quaternion targetRotation = Quaternion.LookRotation(direction);
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            targetRotation,
-            10f * Time.deltaTime
-        );
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float depth = Input.GetAxisRaw("Vertical");
+
+        Vector3 direction = new Vector3(horizontal, 0f, depth).normalized;
+        bool isMoving = direction.sqrMagnitude > 0.01f;
+
+        // Присед: держим Ctrl. Присесть можно только на земле,
+        // встать — только если над головой свободно.
+        bool crouchHeld = Input.GetKey(KeyCode.LeftControl);
+        if (crouchHeld && controller.isGrounded)
+            isCrouching = true;
+        else if (!crouchHeld && isCrouching && CanStandUp())
+            isCrouching = false;
+
+        ApplyControllerHeight();
+
+        bool isRunning = Input.GetKey(KeyCode.LeftShift) && isMoving && !isCrouching;
+
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", direction.magnitude);
+            animator.SetBool("IsRunning", isRunning);
+            animator.SetBool("IsCrouching", isCrouching);
+            animator.SetBool("IsGrounded", controller.isGrounded);
+        }
+
+        if (isMoving)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation, targetRotation, 10f * Time.deltaTime);
+        }
+
+        if (controller.isGrounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
+        if (controller.isGrounded && Input.GetKeyDown(KeyCode.Space) && !isCrouching)
+            verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * 9.81f);
+
+        verticalVelocity += -9.81f * Time.deltaTime;
+
+        float currentSpeed = isCrouching ? crouchSpeed : (isRunning ? runSpeed : moveSpeed);
+        Vector3 movement = direction * currentSpeed;
+        movement.y = verticalVelocity;
+
+        controller.Move(movement * Time.deltaTime);
     }
 
-    if (controller.isGrounded && verticalVelocity < 0f)
+    private void ApplyControllerHeight()
     {
-        verticalVelocity = -2f;
+        float h = isCrouching ? crouchHeight : standHeight;
+        controller.height = h;
+        // низ капсулы остаётся на уровне пола
+        controller.center = new Vector3(
+            standCenter.x,
+            standCenter.y - standHeight / 2f + h / 2f,
+            standCenter.z);
     }
 
-    verticalVelocity += -9.81f * Time.deltaTime;
-
-    float currentSpeed = isRunning ? runSpeed : moveSpeed;
-    Vector3 movement = direction * currentSpeed;
-    movement.y = verticalVelocity;
-
-    controller.Move(movement * Time.deltaTime);
-}
+    // Проверяем шаром по всей ширине Марка, а не тонким лучом из центра.
+    // Шар стартует внутри капсулы Марка, поэтому его собственный коллайдер не мешает.
+    private bool CanStandUp()
+    {
+        float radius = controller.radius * 0.9f;
+        Vector3 bottom = transform.position + new Vector3(
+            standCenter.x, standCenter.y - standHeight / 2f, standCenter.z);
+        Vector3 origin = bottom + Vector3.up * (crouchHeight - radius);
+        float distance = standHeight - crouchHeight;
+        return !Physics.SphereCast(origin, radius, Vector3.up, out _, distance,
+            ~0, QueryTriggerInteraction.Ignore);
+    }
 }
