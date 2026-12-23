@@ -8161,6 +8161,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -8235,13 +8236,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -259.8, y: 23.1, z: -111.5}
+  m_LocalRotation: {x: -0, y: 0.00025704945, z: -0, w: 1}
+  m_LocalPosition: {x: -289.2, y: 31.7, z: -123.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0.029, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8369,6 +8370,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &333100665
 MeshCollider:
+--- !u!114 &330585548
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8389,6 +8392,16 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3291397993864293559, guid: e4c2a5a61b452764db18573db5be8369, type: 3}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26cb8e503b556949a0f08d1e9817dad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow2_5D
+  target: {fileID: 399336971}
+  offset: {x: -0.43, y: 7.76, z: -35.4}
+  smoothSpeed: 3
+  lookAhead: 0.5
 --- !u!1 &336107111
 GameObject:
   m_ObjectHideFlags: 0
@@ -8874,6 +8887,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5692299655327020028, guid: 9879f9699c5af0e409370f3feb95e735, type: 3}
+--- !u!4 &399336971 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2391604122694004156, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+  m_PrefabInstance: {fileID: 1284985507}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &401030978
 GameObject:
   m_ObjectHideFlags: 0
@@ -19377,11 +19395,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: runSpeed
-      value: 40
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
-      propertyPath: moveSpeed
-      value: 40
+      propertyPath: jumpHeight
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 4100072198418967132, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: m_Name
