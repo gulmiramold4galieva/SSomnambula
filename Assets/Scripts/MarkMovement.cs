@@ -15,6 +15,7 @@ public class MarkMovement : MonoBehaviour
 
     private CharacterController controller;
     private Animator animator;
+    private MarkClimb climb; // необязательный компонент залезания
     private float verticalVelocity;
     private float lastGroundedTime = float.NegativeInfinity;
     private float standHeight;
@@ -25,12 +26,20 @@ public class MarkMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
+        climb = GetComponent<MarkClimb>();
         standHeight = controller.height;
         standCenter = controller.center;
     }
 
     private void Update()
     {
+        // Пока Марк залезает на мебель, им управляет MarkClimb.
+        if (climb != null && climb.IsClimbing)
+        {
+            verticalVelocity = 0f;
+            return;
+        }
+
         float horizontal = Input.GetAxisRaw("Horizontal");
         float depth = Input.GetAxisRaw("Vertical");
 
@@ -53,10 +62,14 @@ public class MarkMovement : MonoBehaviour
             lastGroundedTime = Time.time;
         bool recentlyGrounded = Time.time - lastGroundedTime <= groundedGraceTime;
 
+        // Space: сначала пробуем залезть на мебель перед Марком (можно и в прыжке).
+        bool spacePressed = Input.GetKeyDown(KeyCode.Space) && !isCrouching;
+        if (spacePressed && climb != null && climb.TryStartClimb())
+            return;
+
         // Прыжок: с земли или в первые доли секунды после схода с края.
         // verticalVelocity <= 0 не даёт прыгнуть второй раз, пока Марк летит вверх.
-        bool jumpPressed = Input.GetKeyDown(KeyCode.Space) && recentlyGrounded
-                           && verticalVelocity <= 0f && !isCrouching;
+        bool jumpPressed = spacePressed && recentlyGrounded && verticalVelocity <= 0f;
         if (jumpPressed)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * gravity);

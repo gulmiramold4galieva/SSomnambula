@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2391604122694004156}
   - component: {fileID: 5470516460177529815}
   - component: {fileID: 3324174799370779627}
+  - component: {fileID: 2558664979947134429}
   m_Layer: 0
   m_Name: MarkRoot
   m_TagString: Untagged
@@ -73,6 +74,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MarkMovement
   moveSpeed: 5
   runSpeed: 7
+  crouchSpeed: 1
+  crouchHeight: 1
+  jumpHeight: 1.2
+  gravity: 9.81
+  groundedGraceTime: 0.1
+--- !u!114 &2558664979947134429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100072198418967132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 800efd946a8038c4eab85d089a7cd3bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkClimb
+  minClimbHeight: 5
+  maxClimbHeight: 24
+  reachDistance: 3
+  surfaceTolerance: 2.5
+  climbAnimation: {fileID: -203655887218126122, guid: 201f363d4179d764dbdf1d50836f11b8, type: 3}
+  climbUpTime: 0.6
+  climbForwardTime: 0.3
+  climbableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  debugLog: 0
 --- !u!1001 &4209500702575257706
 PrefabInstance:
   m_ObjectHideFlags: 0
