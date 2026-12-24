@@ -36,6 +36,23 @@ public class MarkMovement : MonoBehaviour
         controlEnabled = enabled;
     }
 
+    // Сбросить движение после телепорта/возрождения: не падать по инерции, не оставаться в приседе.
+    public void ResetMotion()
+    {
+        verticalVelocity = 0f;
+        isCrouching = false;
+        ApplyControllerHeight();
+        IsMoving = false;
+        IsRunning = false;
+        if (animator != null)
+        {
+            animator.ResetTrigger("Jump");
+            animator.SetFloat("Speed", 0f);
+            animator.SetBool("IsRunning", false);
+            animator.SetBool("IsCrouching", false);
+        }
+    }
+
     // Для проверки в Play Mode: правый клик по заголовку компонента в Inspector.
     [ContextMenu("Проверка: заблокировать управление")]
     private void DebugLockControl() => SetControlEnabled(false);

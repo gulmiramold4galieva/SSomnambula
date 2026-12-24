@@ -26,7 +26,7 @@ public class TeleportFade : MonoBehaviour
 
         // 3. Перемещаем игрока
         player.position = target.position;
-        var cam = FindObjectOfType<CameraFollow2_5D>(); // или как называется ваш скрипт
+        var cam = FindAnyObjectByType<CameraFollow2_5D>(); // или как называется ваш скрипт
         if (cam != null) cam.SnapToTarget();
         // Если у игрока есть Rigidbody — сбросьте скорость:
         var rb = player.GetComponent<Rigidbody>();
