@@ -19368,12 +19368,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: gravity
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: runSpeed
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: jumpHeight
-      value: 0.7
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: crouchSpeed
