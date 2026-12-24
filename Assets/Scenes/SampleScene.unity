@@ -8237,7 +8237,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.00025704945, z: -0, w: 1}
-  m_LocalPosition: {x: -255.5, y: 31.7, z: -102.4}
+  m_LocalPosition: {x: -255.5, y: 31.7, z: -87.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19333,7 +19333,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2391604122694004156, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3
+      value: 0.92
       objectReference: {fileID: 0}
     - target: {fileID: 2391604122694004156, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -19375,9 +19375,37 @@ PrefabInstance:
       propertyPath: jumpHeight
       value: 0.7
       objectReference: {fileID: 0}
+    - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: crouchSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3324174799370779627, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: crouchHeight
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4100072198418967132, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
       propertyPath: m_Name
       value: MarkRoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470516460177529815, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: m_Height
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470516460177529815, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: m_Center.y
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470516460177529815, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: m_SkinWidth
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470516460177529815, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: m_StepOffset
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470516460177529815, guid: 35267dab51d6ad443b4d51345b2c32d3, type: 3}
+      propertyPath: m_MinMoveDistance
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

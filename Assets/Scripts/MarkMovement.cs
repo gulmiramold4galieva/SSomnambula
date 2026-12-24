@@ -43,13 +43,16 @@ public class MarkMovement : MonoBehaviour
         ApplyControllerHeight();
 
         bool isRunning = Input.GetKey(KeyCode.LeftShift) && isMoving && !isCrouching;
-
+        bool jumpPressed = Input.GetKeyDown(KeyCode.Space) && controller.isGrounded && !isCrouching;
+        if (jumpPressed)
+            verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * 9.81f);
         if (animator != null)
         {
             animator.SetFloat("Speed", direction.magnitude);
             animator.SetBool("IsRunning", isRunning);
             animator.SetBool("IsCrouching", isCrouching);
-            animator.SetBool("IsGrounded", controller.isGrounded);
+            animator.SetBool("IsGrounded", controller.isGrounded || Mathf.Abs(verticalVelocity) < 0.5f);
+            animator.SetBool("Jump", jumpPressed);
         }
 
         if (isMoving)
@@ -71,6 +74,7 @@ public class MarkMovement : MonoBehaviour
         movement.y = verticalVelocity;
 
         controller.Move(movement * Time.deltaTime);
+       
     }
 
     private void ApplyControllerHeight()
