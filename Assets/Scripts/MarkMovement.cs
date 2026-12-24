@@ -8,10 +8,16 @@ public class MarkMovement : MonoBehaviour
     [SerializeField] private float crouchSpeed = 1f;
     [SerializeField] private float crouchHeight = 1f;
     [SerializeField] private float jumpHeight = 1.2f;
+    // Сила притяжения. 9.81 — для персонажа ростом ~2; для большого Марка нужно больше.
+    [SerializeField, Min(0.01f)] private float gravity = 9.81f;
+    // Сколько секунд после схода с края Марк ещё считается стоящим на земле.
+    [SerializeField, Min(0f)] private float groundedGraceTime = 0.1f;
 
     private CharacterController controller;
     private Animator animator;
+    private MarkClimb climb; // необязательный компонент залезания
     private float verticalVelocity;
+    private float lastGroundedTime = float.NegativeInfinity;
     private float standHeight;
     private Vector3 standCenter;
     private bool isCrouching;
@@ -20,12 +26,20 @@ public class MarkMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
+        climb = GetComponent<MarkClimb>();
         standHeight = controller.height;
         standCenter = controller.center;
     }
 
     private void Update()
     {
+        // Пока Марк залезает на мебель, им управляет MarkClimb.
+        if (climb != null && climb.IsClimbing)
+        {
+            verticalVelocity = 0f;
+            return;
+        }
+
         float horizontal = Input.GetAxisRaw("Horizontal");
         float depth = Input.GetAxisRaw("Vertical");
 
@@ -43,16 +57,39 @@ public class MarkMovement : MonoBehaviour
         ApplyControllerHeight();
 
         bool isRunning = Input.GetKey(KeyCode.LeftShift) && isMoving && !isCrouching;
-        bool jumpPressed = Input.GetKeyDown(KeyCode.Space) && controller.isGrounded && !isCrouching;
+        // Запоминаем, когда Марк последний раз стоял на земле.
+        if (controller.isGrounded)
+            lastGroundedTime = Time.time;
+        bool recentlyGrounded = Time.time - lastGroundedTime <= groundedGraceTime;
+
+        // Space: сначала пробуем залезть на мебель перед Марком (можно и в прыжке).
+        bool spacePressed = Input.GetKeyDown(KeyCode.Space) && !isCrouching;
+        if (spacePressed && climb != null && climb.TryStartClimb())
+            return;
+
+        // Прыжок: с земли или в первые доли секунды после схода с края.
+        // verticalVelocity <= 0 не даёт прыгнуть второй раз, пока Марк летит вверх.
+        bool jumpPressed = spacePressed && recentlyGrounded && verticalVelocity <= 0f;
         if (jumpPressed)
-            verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * 9.81f);
+        {
+            verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * gravity);
+            lastGroundedTime = float.NegativeInfinity;
+        }
+
+        // Для анимации: пока летит вверх — точно не на земле,
+        // а короткие отрывы (ступенька, неровность) падением не считаем.
+        bool groundedForAnimation = recentlyGrounded && verticalVelocity <= 0f;
+
         if (animator != null)
         {
             animator.SetFloat("Speed", direction.magnitude);
             animator.SetBool("IsRunning", isRunning);
             animator.SetBool("IsCrouching", isCrouching);
-            animator.SetBool("IsGrounded", controller.isGrounded || Mathf.Abs(verticalVelocity) < 0.5f);
-            animator.SetBool("Jump", jumpPressed);
+            animator.SetBool("IsGrounded", groundedForAnimation);
+            if (jumpPressed)
+                animator.SetTrigger("Jump");
+            else if (groundedForAnimation)
+                animator.ResetTrigger("Jump"); // не даём «забытому» прыжку сработать позже
         }
 
         if (isMoving)
@@ -64,10 +101,8 @@ public class MarkMovement : MonoBehaviour
 
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
-        if (controller.isGrounded && Input.GetKeyDown(KeyCode.Space) && !isCrouching)
-            verticalVelocity = Mathf.Sqrt(jumpHeight * 2f * 9.81f);
 
-        verticalVelocity += -9.81f * Time.deltaTime;
+        verticalVelocity -= gravity * Time.deltaTime;
 
         float currentSpeed = isCrouching ? crouchSpeed : (isRunning ? runSpeed : moveSpeed);
         Vector3 movement = direction * currentSpeed;

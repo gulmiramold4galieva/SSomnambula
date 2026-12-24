@@ -27,6 +27,12 @@ public class CameraFollow2_5D : MonoBehaviour
         // Камера всегда смотрит на Марка (чуть выше его)
         transform.LookAt(target.position + Vector3.up * 10f);
     }
+    public void SnapToTarget()
+    {
+        // если у вас есть offset — используйте его
+        transform.position = target.position + offset;
+        transform.rotation = Quaternion.LookRotation(target.position - transform.position);
+    }
 }
 
 
