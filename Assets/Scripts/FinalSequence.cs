@@ -12,9 +12,15 @@ public class FinalSequence : MonoBehaviour
 {
     // Титры показаны — пора показывать конечный экран.
     public static event Action Finished;
+    // Финал начался (дневник взят) — например, чтобы затих гул.
+    public static event Action Started;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => Finished = null;
+    private static void ResetStatics()
+    {
+        Finished = null;
+        Started = null;
+    }
 
     [Header("Куда перенести Марка (нормальная спальня)")]
     [SerializeField] private Transform spawnPoint;
@@ -71,6 +77,7 @@ public class FinalSequence : MonoBehaviour
 
         if (climb != null) climb.CancelClimb();
         if (movement != null) movement.SetControlEnabled(false);
+        Started?.Invoke();
 
         // Монстры больше не нужны: выключаем, чтобы никто не поймал Марка во время финала.
         foreach (var monster in FindObjectsByType<MonsterBehaviour>(FindObjectsSortMode.None))
