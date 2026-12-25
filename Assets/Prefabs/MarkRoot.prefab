@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3324174799370779627}
   - component: {fileID: 2558664979947134429}
   - component: {fileID: 5469196906075814496}
+  - component: {fileID: 7300000000000000101}
   m_Layer: 0
   m_Name: MarkRoot
   m_TagString: Untagged
@@ -200,3 +201,15 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 87abae8175c1524478448b860dc00fa4, type: 3}
   m_PrefabInstance: {fileID: 4209500702575257706}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7300000000000000101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100072198418967132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d0f2a4759c4e1f3a6071829304a5b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkFlashlight

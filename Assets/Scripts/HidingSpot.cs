@@ -18,15 +18,32 @@ public class HidingSpot : MonoBehaviour
 
     [Tooltip("На каком расстоянии от предмета можно спрятаться.")]
     [SerializeField, Min(0.5f)] private float interactRadius = 8f;
+    [Tooltip("Если укрытие — часть большой модели (например, стул внутри модели класса), " +
+             "впишите начало имени предмета. Тогда скрипт можно повесить на пустой объект.")]
+    [SerializeField] private string targetNamePrefix;
 
     private Transform player;
     private MarkMovement movement;
     private MarkDeath death;
     private Renderer[] renderers;
 
+    private Renderer[] FindRenderers()
+    {
+        if (string.IsNullOrEmpty(targetNamePrefix))
+            return GetComponentsInChildren<Renderer>();
+
+        var found = new System.Collections.Generic.List<Renderer>();
+        foreach (Renderer r in FindObjectsByType<Renderer>())
+            if (r.name.StartsWith(targetNamePrefix))
+                found.Add(r);
+        if (found.Count == 0)
+            Debug.LogWarning($"[HidingSpot] Не нашла предмет с именем «{targetNamePrefix}…».", this);
+        return found.ToArray();
+    }
+
     private void Start()
     {
-        renderers = GetComponentsInChildren<Renderer>();
+        renderers = FindRenderers();
         GameObject go = GameObject.FindGameObjectWithTag("Player");
         if (go == null)
         {
@@ -126,7 +143,8 @@ public class HidingSpot : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.8f);
-        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+        Renderer[] list = renderers != null && renderers.Length > 0 ? renderers : FindRenderers();
+        foreach (Renderer r in list)
         {
             Bounds b = r.bounds;
             b.Expand(interactRadius * 2f);
