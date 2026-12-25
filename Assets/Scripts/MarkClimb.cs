@@ -63,15 +63,17 @@ public class MarkClimb : MonoBehaviour
                     hasClimbTrigger = true;
     }
 
-    private void OnDisable()
+    // Если компонент выключили посреди залезания — возвращаем Марку обычную физику.
+    private void OnDisable() => CancelClimb();
+
+    // Прервать залезание (например, Марка поймали): останавливаем подъём и возвращаем физику.
+    public void CancelClimb()
     {
-        // Если компонент выключили посреди залезания — возвращаем Марку обычную физику.
-        if (IsClimbing)
-        {
-            StopAllCoroutines();
-            controller.enabled = true;
-            IsClimbing = false;
-        }
+        if (!IsClimbing)
+            return;
+        StopAllCoroutines();
+        controller.enabled = true;
+        IsClimbing = false;
     }
 
     // Возвращает true, если Марк начал залезать.

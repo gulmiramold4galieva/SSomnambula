@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5470516460177529815}
   - component: {fileID: 3324174799370779627}
   - component: {fileID: 2558664979947134429}
+  - component: {fileID: 5469196906075814496}
   m_Layer: 0
   m_Name: MarkRoot
   m_TagString: Untagged
@@ -102,6 +103,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   debugLog: 0
+--- !u!114 &5469196906075814496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4100072198418967132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 983cae3234be9e742507559eaddf3ec9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MarkDeath
+  fadeOutTime: 0.6
+  blackHoldTime: 1
+  fadeInTime: 0.8
 --- !u!1001 &4209500702575257706
 PrefabInstance:
   m_ObjectHideFlags: 0

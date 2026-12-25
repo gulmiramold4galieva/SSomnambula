@@ -21,6 +21,44 @@ public class MarkMovement : MonoBehaviour
     private float standHeight;
     private Vector3 standCenter;
     private bool isCrouching;
+    private bool controlEnabled = true;
+
+    // Состояние Марка для других скриптов (монстры, укрытия, якоря).
+    public bool IsCrouching => isCrouching;
+    public bool IsRunning { get; private set; }
+    public bool IsMoving { get; private set; }
+    public bool IsControlEnabled => controlEnabled;
+
+    // Заблокировать управление (смерть, текст якоря, лифт) или вернуть его.
+    // Гравитация и анимации продолжают работать — Марк просто стоит на месте.
+    public void SetControlEnabled(bool enabled)
+    {
+        controlEnabled = enabled;
+    }
+
+    // Сбросить движение после телепорта/возрождения: не падать по инерции, не оставаться в приседе.
+    public void ResetMotion()
+    {
+        verticalVelocity = 0f;
+        isCrouching = false;
+        ApplyControllerHeight();
+        IsMoving = false;
+        IsRunning = false;
+        if (animator != null)
+        {
+            animator.ResetTrigger("Jump");
+            animator.SetFloat("Speed", 0f);
+            animator.SetBool("IsRunning", false);
+            animator.SetBool("IsCrouching", false);
+        }
+    }
+
+    // Для проверки в Play Mode: правый клик по заголовку компонента в Inspector.
+    [ContextMenu("Проверка: заблокировать управление")]
+    private void DebugLockControl() => SetControlEnabled(false);
+
+    [ContextMenu("Проверка: вернуть управление")]
+    private void DebugUnlockControl() => SetControlEnabled(true);
 
     private void Awake()
     {
@@ -37,18 +75,21 @@ public class MarkMovement : MonoBehaviour
         if (climb != null && climb.IsClimbing)
         {
             verticalVelocity = 0f;
+            IsMoving = false;
+            IsRunning = false;
             return;
         }
 
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        float depth = Input.GetAxisRaw("Vertical");
+        // Когда управление заблокировано, кнопки не читаем: Марк стоит, поза (присед) сохраняется.
+        float horizontal = controlEnabled ? Input.GetAxisRaw("Horizontal") : 0f;
+        float depth = controlEnabled ? Input.GetAxisRaw("Vertical") : 0f;
 
         Vector3 direction = new Vector3(horizontal, 0f, depth).normalized;
         bool isMoving = direction.sqrMagnitude > 0.01f;
 
         // Присед: держим Ctrl. Присесть можно только на земле,
         // встать — только если над головой свободно.
-        bool crouchHeld = Input.GetKey(KeyCode.LeftControl);
+        bool crouchHeld = controlEnabled ? Input.GetKey(KeyCode.LeftControl) : isCrouching;
         if (crouchHeld && controller.isGrounded)
             isCrouching = true;
         else if (!crouchHeld && isCrouching && CanStandUp())
@@ -56,14 +97,16 @@ public class MarkMovement : MonoBehaviour
 
         ApplyControllerHeight();
 
-        bool isRunning = Input.GetKey(KeyCode.LeftShift) && isMoving && !isCrouching;
+        bool isRunning = controlEnabled && Input.GetKey(KeyCode.LeftShift) && isMoving && !isCrouching;
+        IsMoving = isMoving;
+        IsRunning = isRunning;
         // Запоминаем, когда Марк последний раз стоял на земле.
         if (controller.isGrounded)
             lastGroundedTime = Time.time;
         bool recentlyGrounded = Time.time - lastGroundedTime <= groundedGraceTime;
 
         // Space: сначала пробуем залезть на мебель перед Марком (можно и в прыжке).
-        bool spacePressed = Input.GetKeyDown(KeyCode.Space) && !isCrouching;
+        bool spacePressed = controlEnabled && Input.GetKeyDown(KeyCode.Space) && !isCrouching;
         if (spacePressed && climb != null && climb.TryStartClimb())
             return;
 
