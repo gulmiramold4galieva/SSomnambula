@@ -20,7 +20,7 @@ public class IntroSequence : MonoBehaviour
     [SerializeField] private AudioClip tickClip;
     [SerializeField] private AudioClip humClip;
     [SerializeField, Range(0f, 1f)] private float tickVolume = 0.5f;
-    [SerializeField, Range(0f, 1f)] private float humVolume = 0.35f;
+    [SerializeField, Range(0f, 1f)] private float humVolume = 0.9f;
     [SerializeField] private float soundFadeOutTime = 5f; // тиканье затихает после того, как экран проявился
     [SerializeField] private float humFinalFadeTime = 3.5f; // гул затихает в финале, пока экран белеет
 
@@ -47,6 +47,17 @@ public class IntroSequence : MonoBehaviour
 
         ScreenFader fader = ScreenFader.Instance;
         fader.SetColor(Color.black);
+
+        // «Попробовать снова» после смерти: без интро — только гул и быстрое проявление экрана.
+        if (GameProgress.IsRetryLoad)
+        {
+            hum = CreateSource("Intro_Hum", humClip != null ? humClip : MakeHumClip(), 0f);
+            StartCoroutine(FadeVolume(hum, humVolume, 1f));
+            yield return new WaitForSecondsRealtime(0.3f);
+            yield return fader.FadeIn(1f);
+            if (movement != null) movement.SetControlEnabled(true);
+            yield break;
+        }
 
         AudioSource tick = CreateSource("Intro_Tick", tickClip != null ? tickClip : MakeTickClip(), tickVolume);
         hum = CreateSource("Intro_Hum", humClip != null ? humClip : MakeHumClip(), 0f);

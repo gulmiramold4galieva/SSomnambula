@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 // Финал: Марк берёт дневник в школе → экран заливает белым → Марк в нормальной спальне →
 // белый свет угасает → игрок осматривается → снова белый экран → титры (текст из сценария) →
-// сигнал Finished.
-// Для Леры: конечный экран («Начать заново») — подписаться на FinalSequence.Finished.
-// Белый экран ScreenFader — sortingOrder 100, титры — 110; конечному экрану нужен больше 110.
+// сигнал Finished → экран Леры End («СОН ЗАВЕРШЁН»).
+// Сцена End открывается сама; сигнал Finished оставлен на случай, если понадобится.
+// Белый экран ScreenFader — sortingOrder 100, титры — 110.
 public class FinalSequence : MonoBehaviour
 {
     // Титры показаны — пора показывать конечный экран.
@@ -39,7 +39,9 @@ public class FinalSequence : MonoBehaviour
     [SerializeField] private float creditsWhiteTime = 3f;
     [SerializeField] private float titleFadeTime = 2f;
     [SerializeField] private float lineDelay = 1.5f;
-    [SerializeField] private float creditsHoldTime = 4f;  // сколько титры висят до сигнала Finished
+    [SerializeField] private float creditsHoldTime = 4f;  // сколько титры висят до экрана End
+    [Tooltip("После титров открыть экран Леры «СОН ЗАВЕРШЁН» (сцена End).")]
+    [SerializeField] private bool loadEndScene = true;
     [SerializeField] private string title = "Сомнамбула";
     [SerializeField] private string[] lines =
     {
@@ -124,6 +126,10 @@ public class FinalSequence : MonoBehaviour
         // 6. Дальше — конечный экран Леры.
         Debug.Log("[FinalSequence] Титры показаны — сигнал Finished.", this);
         Finished?.Invoke();
+
+        // 7. Экран Леры «СОН ЗАВЕРШЁН» (кнопки «Играть снова» и «В меню»).
+        if (loadEndScene && Application.CanStreamedLevelBeLoaded(GameProgress.EndSceneName))
+            UnityEngine.SceneManagement.SceneManager.LoadScene(GameProgress.EndSceneName);
     }
 
     // Частичное затемнение (свет «гаснет», но не до конца).

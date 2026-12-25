@@ -1,8 +1,9 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-// Смерть и возрождение Марка: пойман → чёрный экран → появление на последнем чекпоинте.
+// Смерть Марка: пойман → чёрный экран → экран «ВЫ УБИТЫ» (GameOver) → «Попробовать снова» → последний чекпоинт.
 // Монстр вызывает Kill(). Пока ни одного чекпоинта не было — Марк появляется там, где начал игру.
 [RequireComponent(typeof(CharacterController))]
 public class MarkDeath : MonoBehaviour
@@ -11,6 +12,9 @@ public class MarkDeath : MonoBehaviour
     [SerializeField, Min(0f)] private float fadeOutTime = 0.6f;
     [SerializeField, Min(0f)] private float blackHoldTime = 1f;
     [SerializeField, Min(0f)] private float fadeInTime = 0.8f;
+
+    [Tooltip("После смерти показывать экран «ВЫ УБИТЫ» (сцена GameOver). Выключить — Марк сразу появится на чекпоинте.")]
+    [SerializeField] private bool useGameOverScreen = true;
 
     // Монстры подписываются на Respawned, чтобы вернуться на свои маршруты.
     public static event Action Died;
@@ -39,6 +43,29 @@ public class MarkDeath : MonoBehaviour
         climb = GetComponent<MarkClimb>();
         spawnPosition = transform.position;
         spawnRotation = transform.rotation;
+    }
+
+    // «Попробовать снова»: игра загрузилась заново — ставим Марка на сохранённый чекпоинт.
+    private void Start()
+    {
+        if (!GameProgress.IsRetryLoad || !GameProgress.HasCheckpoint)
+            return;
+        spawnPosition = GameProgress.CheckpointPosition;
+        spawnRotation = GameProgress.CheckpointRotation;
+        controller.enabled = false;
+        transform.SetPositionAndRotation(spawnPosition, spawnRotation);
+        controller.enabled = true;
+        if (movement != null)
+            movement.ResetMotion();
+        StartCoroutine(SnapCameraNextFrame());
+    }
+
+    private IEnumerator SnapCameraNextFrame()
+    {
+        yield return null; // камера к этому моменту уже настроилась
+        var cam = FindAnyObjectByType<CameraFollow2_5D>();
+        if (cam != null && cam.target != null)
+            cam.SnapToTarget();
     }
 
     public void SetCheckpoint(Checkpoint checkpoint)
@@ -75,6 +102,15 @@ public class MarkDeath : MonoBehaviour
         yield return fader.FadeOut(Color.black, fadeOutTime);
         yield return new WaitForSecondsRealtime(blackHoldTime * 0.5f);
 
+        // Экран Леры «ВЫ УБИТЫ». «Попробовать снова» вернёт Марка на этот чекпоинт.
+        if (useGameOverScreen && Application.CanStreamedLevelBeLoaded(GameProgress.GameOverSceneName))
+        {
+            GameProgress.SaveCheckpoint(spawnPosition, spawnRotation);
+            SceneManager.LoadScene(GameProgress.GameOverSceneName);
+            yield break;
+        }
+
+        // Запасной вариант (если сцены GameOver нет): появление на чекпоинте сразу.
         // Переносим Марка, пока экран чёрный.
         controller.enabled = false;
         transform.SetPositionAndRotation(spawnPosition, spawnRotation);

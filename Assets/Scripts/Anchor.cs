@@ -15,7 +15,7 @@ public class Anchor : MonoBehaviour
     public const int TotalAnchors = 3;
 
     // Общий счётчик собранных якорей — понадобится для финала.
-    public static int CollectedCount { get; private set; }
+    public static int CollectedCount => GameProgress.CollectedAnchorCount; // хранится в GameProgress (переживает «Попробовать снова»)
     public static event Action<Anchor> Collected;
 
     [SerializeField] private AnchorType type;
@@ -37,7 +37,6 @@ public class Anchor : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
-        CollectedCount = 0;
         Collected = null;
     }
 
@@ -65,6 +64,19 @@ public class Anchor : MonoBehaviour
     }
 
     private void Start()
+    {
+        // «Попробовать снова»: якорь уже собран раньше — сразу прячем.
+        if (GameProgress.IsAnchorCollected(type))
+        {
+            IsCollected = true;
+            if (hideOnCollect != null)
+                hideOnCollect.SetActive(false);
+            return;
+        }
+        FindPlayer();
+    }
+
+    private void FindPlayer()
     {
         GameObject go = GameObject.FindGameObjectWithTag("Player");
         if (go == null)
@@ -147,7 +159,7 @@ public class Anchor : MonoBehaviour
             playerMovement.SetControlEnabled(true);
 
         IsCollected = true;
-        CollectedCount++;
+        GameProgress.MarkAnchorCollected(type);
         Debug.Log($"[Anchor] Якорь собран: {ItemName(type)} ({CollectedCount}/{TotalAnchors}).", this);
         Collected?.Invoke(this);
 
