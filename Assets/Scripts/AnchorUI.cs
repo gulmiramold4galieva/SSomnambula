@@ -105,6 +105,12 @@ public class AnchorUI : MonoBehaviour
         promptText.gameObject.SetActive(false);
     }
 
+    // Подсказку сейчас показывает кто-то другой (например, якорь рядом с укрытием).
+    public bool IsPromptShownByOther(Object owner)
+    {
+        return promptOwner != null && promptOwner != owner && promptText.gameObject.activeSelf;
+    }
+
     public void ShowMessage(string message, string hint)
     {
         messageText.text = message;

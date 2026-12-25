@@ -78,6 +78,24 @@ public class MonsterBehaviour : MonoBehaviour
     [Tooltip("Писать смену состояний в консоль.")]
     public bool debugLog = true;
 
+    // Укрытия: монстр видел, как Марк прятался во время погони, — укрытие не спасает.
+    bool sawMarkLastFrame;
+    bool wasMarkHidden;
+    bool spottedHiding;
+    bool MarkHiddenFromMe => HidingSpot.IsMarkHidden && !spottedHiding;
+
+    void UpdateHidingCheck()
+    {
+        bool hidden = HidingSpot.IsMarkHidden;
+        if (hidden && !wasMarkHidden && state == State.Chase && sawMarkLastFrame)
+        {
+            spottedHiding = true;
+            if (debugLog) Debug.Log("[MonsterBehaviour] " + name + ": видел, как Марк спрятался.", this);
+        }
+        if (!hidden) spottedHiding = false;
+        wasMarkHidden = hidden;
+    }
+
     NavMeshAgent agent;
     int currentPoint;
     float timer;          // общий таймер состояния
@@ -142,6 +160,8 @@ public class MonsterBehaviour : MonoBehaviour
         UpdateAnimator();
 
         if (!agent.isOnNavMesh) return;
+
+        UpdateHidingCheck();
 
         switch (state)
         {
@@ -331,6 +351,14 @@ public class MonsterBehaviour : MonoBehaviour
 
     bool CanSeeMark()
     {
+        // Запоминаем, видел ли монстр Марка (нужно, чтобы понять, заметил ли он, как тот прячется).
+        bool seen = !MarkHiddenFromMe && CanSeeMarkRaw();
+        sawMarkLastFrame = seen;
+        return seen;
+    }
+
+    bool CanSeeMarkRaw()
+    {
         if (MarkUnavailable()) return false;
 
         Vector3 eye = EyePosition;
@@ -355,6 +383,7 @@ public class MonsterBehaviour : MonoBehaviour
     bool CanHearMark()
     {
         if (MarkUnavailable() || markMovement == null) return false;
+        if (MarkHiddenFromMe) return false;
         if (!markMovement.IsMoving || markMovement.IsCrouching) return false;
 
         float radius = markMovement.IsRunning ? hearRunDistance : hearWalkDistance;
@@ -364,6 +393,7 @@ public class MonsterBehaviour : MonoBehaviour
     bool IsCloseEnoughToCatch()
     {
         if (MarkUnavailable()) return false;
+        if (MarkHiddenFromMe) return false; // спрятался незаметно — не поймать
 
         Vector3 d = mark.position - transform.position;
         if (Mathf.Abs(d.y) > catchHeight) return false;
@@ -379,6 +409,7 @@ public class MonsterBehaviour : MonoBehaviour
             Debug.Log("[MonsterBehaviour] " + name + ": " + state + " → " + newState, this);
         state = newState;
         timer = 0f;
+        if (newState != State.Chase) spottedHiding = false;
     }
 
     bool Arrived()

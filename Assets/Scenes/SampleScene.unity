@@ -24783,6 +24783,7 @@ GameObject:
   - component: {fileID: 1596798048}
   - component: {fileID: 1596798047}
   - component: {fileID: 1596798049}
+  - component: {fileID: 1800000601}
   m_Layer: 0
   m_Name: desk_open_65_Material__26_0_1 (2)
   m_TagString: Untagged
@@ -31426,6 +31427,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3e5a7b9204d4f6a8b1c2d3e4f506172, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroSequence
+--- !u!114 &1800000601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596798045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6b8d0e2537a4c9d1e4f50617283940a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
+  interactRadius: 8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

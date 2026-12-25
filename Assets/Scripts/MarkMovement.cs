@@ -36,6 +36,14 @@ public class MarkMovement : MonoBehaviour
         controlEnabled = enabled;
     }
 
+    // Присесть принудительно (укрытие). Пока управление заблокировано, Марк остаётся в приседе;
+    // после возврата управления встанет сам, если Ctrl не зажат и над головой свободно.
+    public void ForceCrouch()
+    {
+        isCrouching = true;
+        ApplyControllerHeight();
+    }
+
     // Сбросить движение после телепорта/возрождения: не падать по инерции, не оставаться в приседе.
     public void ResetMotion()
     {
