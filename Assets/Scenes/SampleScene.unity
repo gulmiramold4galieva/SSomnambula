@@ -19576,6 +19576,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d8ae95e49476c8b4ba4a7368e21f1e01, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1800000133}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d8ae95e49476c8b4ba4a7368e21f1e01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1800000134}
   m_SourcePrefab: {fileID: 100100000, guid: d8ae95e49476c8b4ba4a7368e21f1e01, type: 3}
 --- !u!1001 &1328141166
 PrefabInstance:
@@ -31440,6 +31443,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HidingSpot
   interactRadius: 8
+--- !u!114 &1800000134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7c9e1f3648b4d0e2f50617283940a1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterHandsIK
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

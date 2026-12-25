@@ -82,7 +82,7 @@ public class FinalSequence : MonoBehaviour
         Started?.Invoke();
 
         // Монстры больше не нужны: выключаем, чтобы никто не поймал Марка во время финала.
-        foreach (var monster in FindObjectsByType<MonsterBehaviour>(FindObjectsSortMode.None))
+        foreach (var monster in FindObjectsByType<MonsterBehaviour>())
             monster.enabled = false;
 
         ScreenFader fader = ScreenFader.Instance;
