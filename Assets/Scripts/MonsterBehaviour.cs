@@ -65,6 +65,12 @@ public class MonsterBehaviour : MonoBehaviour
     [Tooltip("Аниматор монстра. Если пусто — найдётся сам.")]
     public Animator animator;
 
+    [Tooltip("Скорость проигрывания анимации ходьбы. Меньше — шаги медленнее. Подбирай, пока ноги не перестанут скользить.")]
+    [Range(0.1f, 3f)] public float walkAnimSpeed = 1f;
+
+    [Tooltip("Скорость проигрывания анимации бега (в погоне).")]
+    [Range(0.1f, 3f)] public float runAnimSpeed = 1f;
+
     [Header("Отладка")]
     [Tooltip("Текущее состояние (только для просмотра).")]
     [SerializeField] State state = State.Patrol;
@@ -94,6 +100,13 @@ public class MonsterBehaviour : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
+
+        // У некоторых моделей (учитель) «коробка видимости» стоит не там, где тело,
+        // и Unity перестаёт рисовать и анимировать монстра. Отключаем эту экономию.
+        if (animator != null) animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        foreach (SkinnedMeshRenderer smr in GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            smr.updateWhenOffscreen = true;
+
         startPos = transform.position;
         startRot = transform.rotation;
     }
@@ -402,6 +415,9 @@ public class MonsterBehaviour : MonoBehaviour
         // 1 = ходьба патруля. Погоня (12 / 6 = 2) даёт бег.
         float speed = patrolSpeed > 0.01f ? agent.velocity.magnitude / patrolSpeed : 0f;
         animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);
+
+        // Скорость проигрывания: бег — в погоне, иначе ходьба (на idle почти не влияет).
+        animator.speed = state == State.Chase ? runAnimSpeed : walkAnimSpeed;
     }
 
     // ---------- Подсказки в окне Scene ----------
