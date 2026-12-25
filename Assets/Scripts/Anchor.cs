@@ -74,6 +74,31 @@ public class Anchor : MonoBehaviour
         }
         player = go.transform;
         playerMovement = go.GetComponent<MarkMovement>();
+
+        // Если задан предмет, который исчезнет, — расстояние меряем до его видимой модели.
+        // Так якорь работает, даже если «точка» модели стоит далеко от неё (смещение внутри модели).
+        if (hideOnCollect != null)
+            hideRenderers = hideOnCollect.GetComponentsInChildren<Renderer>();
+    }
+
+    private Renderer[] hideRenderers;
+
+    private float DistanceToPlayer()
+    {
+        if (hideRenderers == null || hideRenderers.Length == 0)
+            return Vector3.Distance(player.position, transform.position);
+
+        Vector3 feet = player.position;
+        Vector3 chest = feet + Vector3.up * 9f; // Марк ростом ~18
+        float best = float.MaxValue;
+        foreach (Renderer r in hideRenderers)
+        {
+            if (r == null) continue;
+            Bounds b = r.bounds;
+            best = Mathf.Min(best, Vector3.Distance(feet, b.ClosestPoint(feet)));
+            best = Mathf.Min(best, Vector3.Distance(chest, b.ClosestPoint(chest)));
+        }
+        return best;
     }
 
     private void Update()
@@ -89,7 +114,7 @@ public class Anchor : MonoBehaviour
         }
 
         bool canAct = playerMovement == null || playerMovement.IsControlEnabled;
-        bool near = Vector3.Distance(player.position, transform.position) <= interactRadius;
+        bool near = DistanceToPlayer() <= interactRadius;
 
         if (near && canAct)
         {
